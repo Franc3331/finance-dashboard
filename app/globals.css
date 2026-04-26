@@ -1,0 +1,39 @@
+/* Importamos el motor principal de Tailwind CSS v4. Esta única línea reemplaza las 3 líneas antiguas (@tailwind base/components/utilities) */
+@import "tailwindcss";
+
+/* :root representa el elemento <html>. Aquí definimos variables CSS (custom properties) 
+   que se usarán por defecto (modo claro) en toda la aplicación. */
+:root {
+  --background: #000000;
+  --foreground: #000000;
+}
+
+/* @theme inline es una característica exclusiva de Tailwind v4. 
+   Sirve para decirle a Tailwind que estas variables CSS se deben convertir en "clases de utilidad".
+   Por ejemplo, al definir `--color-background: var(--background);`, Tailwind crea la clase `bg-background` mágicamente. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  /* Aquí mapeamos las fuentes de Google Fonts (que configuramos en layout.tsx) a las clases font-sans y font-heading */
+  --font-sans: var(--font-outfit);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-outfit);
+}
+
+/* Media query que detecta si el sistema operativo o navegador del usuario está en "Modo Oscuro". 
+   Si es así, sobrescribe las variables que definimos arriba en el :root */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Tú cambiaste este color a un azul oscuro (#2d2f86). Cuando tu sistema esté en modo oscuro, este será el fondo. */
+    --background: #2d2f86; 
+    --foreground: #ededed;
+  }
+}
+
+/* Estilos base que se aplican directamente a la etiqueta <body> del HTML */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
